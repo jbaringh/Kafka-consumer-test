@@ -44,6 +44,7 @@ services:
       - ./config:/tmp/config
     command: >
       bash -c '
+        pip config set global.index-url https://pypi.org/simple &&
         pip install --no-cache-dir -r /app/requirements.txt &&
         python /app/inject.py || 
         while true; do echo "This will run forever"; sleep 1; done
