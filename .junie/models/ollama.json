@@ -1,0 +1,12 @@
+{
+  "baseUrl": "http://localhost:11434/v1/chat/completions",
+  "id": "hf.co/unsloth/Qwen3.6-27B-MTP-GGUF:Q8_0",
+
+  "apiType": "OpenAICompletion",
+  "fasterModel": {
+    "id": "qwen3.5:2b"
+  },
+  "strongerModel" : {
+    "id": "hf.co/unsloth/Qwen3.6-27B-MTP-GGUF:Q8_0"
+  }
+}

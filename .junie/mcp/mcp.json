@@ -1,0 +1,10 @@
+{
+    "mcpServers": {
+        "MetaMCP": {
+            "url": "http://butter.local:12008/metamcp/Default/sse",
+            "headers": {
+                "Authorization": "Bearer sk_mt_H4MwAbomSL1ngVeivcQ2JtH7nqntpvUvmzexDwA4WWn02OWsGO3AnL8tCTt6nZCK"
+            }
+        }
+    }
+}

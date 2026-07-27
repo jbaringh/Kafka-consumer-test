@@ -1,0 +1,6 @@
+{
+  "id": "qwen/qwen3.6-35b-a3b",
+  "baseUrl": "http://192.168.200.22:23456/v1/chat/completions",
+  "apiType": "OpenAICompletion",
+  "apiKey": "sk-lm-IH1jOMGP:xVcxx3mOUiu6GgVYsChd"
+}
