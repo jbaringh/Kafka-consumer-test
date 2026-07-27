@@ -1,0 +1,11 @@
+kafka:
+  bootstrap_servers: "kafka:29092"
+
+topics:
+  - name: "this.is_a_topic.uat"
+    num_partitions: 1
+    replication_factor: 1
+    messages_file: "/app/config/init-messages-this.is_a_topic.uat.txt"
+
+messages:
+  fallback_path: "/tmp/init-messages.txt"

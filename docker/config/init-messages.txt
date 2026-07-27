@@ -1,0 +1,1 @@
+|{"payment_id":"PAY-001","amount":150.00,"status":"INITIATED"}|trace_id:test111111,env:uat
