@@ -1,0 +1,31 @@
+# Standalone compose file for the Spring Boot consumer app (separate from the
+# Kafka stack in docker/docker-compose.yml).
+#
+# Startup order: start the stack first, then this file:
+# docker compose -f docker/docker-compose.yml up -d
+# docker compose -f docker-compose.app.yml up -d
+
+name: kafka-test-consumer
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kafka-test-consumer:0.0.1-SNAPSHOT
+    container_name: kafka-test-consumer
+    ports:
+      - "9080:9080"
+    environment:
+      # Broker EXTERNAL listener (port 9092) reached via the host gateway.
+      # To target a different broker, override, e.g.:
+      #   docker compose -e SPRING_KAFKA_BOOTSTRAP_SERVERS=broker.example:9094 up -d
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # keeps this working on Linux
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9080/actuator/health | grep -q '\"status\":\"UP\"' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    restart: unless-stopped
